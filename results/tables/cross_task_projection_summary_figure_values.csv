@@ -1,0 +1,11 @@
+panel,direction,train_task,test_task,factor,metric,value,p_value,p_value_type,p_marker,n_permutations,n_train_trials,n_test_trials
+reconstruction,Syllogisms -> Transitive,Syllogisms,Transitive,,test_reconstruction_r2,0.5965389870006423,,,,,586,601
+reconstruction,Syllogisms -> Transitive,Syllogisms,Transitive,,test_reconstruction_mse,0.4694514249164444,,,,,586,601
+reconstruction,Transitive -> Syllogisms,Transitive,Syllogisms,,test_reconstruction_r2,0.5689014521215046,,,,,601,586
+reconstruction,Transitive -> Syllogisms,Transitive,Syllogisms,,test_reconstruction_mse,0.3933914940883655,,,,,601,586
+rt_association,Syllogisms -> Transitive,Syllogisms,Transitive,factor_01,pearson_r_corr_rt,-0.0119127735947988,0.7282717282717283,permutation empirical p,,1000,,
+rt_association,Syllogisms -> Transitive,Syllogisms,Transitive,factor_02,pearson_r_corr_rt,-0.0907930182087539,0.0329670329670329,permutation empirical p,*,1000,,
+rt_association,Syllogisms -> Transitive,Syllogisms,Transitive,factor_03,pearson_r_corr_rt,0.1284625959949865,0.0039960039960039,permutation empirical p,**,1000,,
+rt_association,Transitive -> Syllogisms,Transitive,Syllogisms,factor_01,pearson_r_corr_rt,0.0383621478108332,0.5014985014985015,permutation empirical p,,1000,,
+rt_association,Transitive -> Syllogisms,Transitive,Syllogisms,factor_02,pearson_r_corr_rt,0.216017475523935,0.0009990009990009,permutation empirical p,***,1000,,
+rt_association,Transitive -> Syllogisms,Transitive,Syllogisms,factor_03,pearson_r_corr_rt,-0.0310290913764978,0.7232767232767233,permutation empirical p,,1000,,
