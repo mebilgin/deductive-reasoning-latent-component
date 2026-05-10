@@ -1,0 +1,4 @@
+tensor_type,recommended_rank_string,reconstruction_r2,relative_reconstruction_error,n_parameters,max_reconstruction_r2_in_grid,roi_components_non_degenerate,task_condition_modes_non_degenerate,recommendation_rule
+load,s4_t2_c2_r4,0.7050820249046847,0.5420420054958475,540,0.7050820249046847,True,True,lowest-parameter model within 0.02 R2 of best grid solution; intended as descriptive secondary evidence only
+validity,s4_t2_c2_r4,0.6722566417930129,0.5720634979224227,540,0.6722566417930129,True,True,lowest-parameter model within 0.02 R2 of best grid solution; intended as descriptive secondary evidence only
+polarity,s4_t2_c2_r4,0.7132334366151429,0.5353028029055299,540,0.7132334366151429,True,True,lowest-parameter model within 0.02 R2 of best grid solution; intended as descriptive secondary evidence only

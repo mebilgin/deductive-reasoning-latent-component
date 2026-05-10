@@ -1,0 +1,17 @@
+tensor_type,rank_string,condition,component,component_index,weight
+polarity,s2_t1_c1_r2,affirm,condition_component_01,1,0.6026890613908743
+polarity,s2_t1_c1_r2,negate,condition_component_01,1,0.7979761245048544
+polarity,s2_t2_c1_r2,affirm,condition_component_01,1,0.5677536682259677
+polarity,s2_t2_c1_r2,negate,condition_component_01,1,0.8231985011016221
+polarity,s2_t2_c2_r3,affirm,condition_component_01,1,0.5468531489798657
+polarity,s2_t2_c2_r3,affirm,condition_component_02,2,0.8372285431414795
+polarity,s2_t2_c2_r3,negate,condition_component_01,1,0.8372285431414797
+polarity,s2_t2_c2_r3,negate,condition_component_02,2,-0.5468531489798658
+polarity,s3_t2_c2_r3,affirm,condition_component_01,1,0.5491459112307033
+polarity,s3_t2_c2_r3,affirm,condition_component_02,2,0.8357264912509357
+polarity,s3_t2_c2_r3,negate,condition_component_01,1,0.8357264912509357
+polarity,s3_t2_c2_r3,negate,condition_component_02,2,-0.5491459112307033
+polarity,s4_t2_c2_r4,affirm,condition_component_01,1,0.5509329942455323
+polarity,s4_t2_c2_r4,affirm,condition_component_02,2,0.8345494807689068
+polarity,s4_t2_c2_r4,negate,condition_component_01,1,0.8345494807689067
+polarity,s4_t2_c2_r4,negate,condition_component_02,2,-0.5509329942455325

@@ -1,0 +1,4 @@
+raw_bids_root: C:/Users/memre/OneDrive/Desktop/p-noroimaging/ds003076
+fmriprep_root: C:/Users/memre/OneDrive/Desktop/p-noroimaging/derivatives
+derivatives_root: C:/Users/memre/OneDrive/Desktop/p-noroimaging/derivatives
+results_root: results

@@ -1,0 +1,16 @@
+data/raw_bids/
+data/fmriprep/
+data/derivatives/betas/
+*.nii
+*.nii.gz
+*.mgz
+*.h5
+*.pkl
+
+# Derived imaging outputs included for reproducibility via Git LFS.
+!results/trialwise_betas_lss/**/*.nii
+!results/trialwise_betas_lss/**/*.nii.gz
+
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

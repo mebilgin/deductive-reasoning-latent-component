@@ -1,0 +1,4 @@
+tensor_type,recommended_rank,reconstruction_r2,relative_error,best_tucker_component_matching_FA_01,FA_01_abs_correlation,best_tucker_component_matching_FA_02,FA_02_abs_correlation,best_tucker_component_matching_FA_03,FA_03_abs_correlation,strongest_overall_match,stable_vs_initial,tucker_role
+load,s4_t2_c2_r4,0.705,0.542,roi_component_01,0.686,roi_component_02,0.789,roi_component_04,0.656,roi_component_02-factor_02 abs_r=0.789,True,secondary convergent evidence
+validity,s4_t2_c2_r4,0.672,0.572,roi_component_01,0.728,roi_component_02,0.762,roi_component_04,0.713,roi_component_02-factor_02 abs_r=0.762,True,secondary convergent evidence
+polarity,s4_t2_c2_r4,0.713,0.535,roi_component_01,0.791,roi_component_02,0.853,roi_component_03,0.611,roi_component_02-factor_02 abs_r=0.853,True,secondary convergent evidence

@@ -1,0 +1,280 @@
+# Reproducibility snapshot for the ds003076 latent reasoning analysis.
+# Script defaults remain the executable source of truth; this file records the
+# settings used for the current reported analysis outputs.
+
+project:
+  dataset: OpenNeuro ds003076
+  tasks:
+    - Syllogisms
+    - Transitive
+  runs:
+    - "01"
+    - "02"
+  known_missing_run: sub-1026/Syllogisms/run-01
+
+preprocessing:
+  fmriprep:
+    docker_image: nipreps/fmriprep:25.2.5
+    output_spaces:
+      - MNI152NLin2009cAsym:res-2
+    nthreads: 4
+    omp_nthreads: 2
+    mem_mb: 16000
+
+events:
+  source_script: scripts/02_clean_events.py
+  output_csv: data/derivatives/events_clean/all_events_clean.csv
+  qc_summary_csv: results/tables/events_qc_summary.csv
+  conclusion_offset_seconds: 6.0
+  onset_conclusion_rule: onset_original + conclusion_offset_seconds for reasoning trials
+  main_event_model: conclusion_locked_impulse
+  null_trial_label: null
+  expected_counts_per_subject_task_across_two_runs:
+    reasoning_trials: 36
+    null_trials: 18
+
+motion_qc:
+  source_script: scripts/01_qc_fmriprep_outputs.py
+  summary_csv: results/tables/fmriprep_motion_qc.csv
+  fd_column: framewise_displacement
+  fd_spike_threshold_mm: 0.5
+  status_rules:
+    pass:
+      mean_fd_lt: 0.20
+      prop_fd_gt_0_5_lt: 0.05
+    questionable:
+      mean_fd_lt: 0.30
+      prop_fd_gt_0_5_lt: 0.15
+    fail: otherwise, or unreadable/missing required confounds
+  max_fd: reported for QC, not used as a pass/fail threshold
+  motion_outlier_columns: columns whose names start with motion_outlier
+
+first_level_glm:
+  baseline_glm_script: scripts/04_baseline_glm.py
+  trialwise_lss_script: scripts/05_trialwise_beta_lss.py
+  space: MNI152NLin2009cAsym
+  smoothing_fwhm_mm: 5.0
+  tr: inferred from BOLD sidecar/header unless overridden
+  n_jobs: 1
+  event_timing: conclusion_locked
+  lss_conditions:
+    target: target_trial
+    other_reasoning: other_reasoning
+    control_null: null_control
+  confounds:
+    motion_base_columns:
+      - trans_x
+      - trans_y
+      - trans_z
+      - rot_x
+      - rot_y
+      - rot_z
+    extra_columns:
+      - framewise_displacement
+
+atlas_and_roi_qc:
+  atlas_config: config/atlas_config.yaml
+  atlas: Schaefer2018
+  n_rois: 100
+  yeo_networks: 7
+  roi_matrix: data/derivatives/roi_matrices/trialwise_roi_betas_schaefer100.csv
+  metadata: data/derivatives/roi_matrices/metadata_schaefer100_qc.csv
+  roi_labels: data/derivatives/roi_matrices/roi_labels_schaefer100.csv
+  roi_qc_script: scripts/06b_qc_roi_matrix.py
+  row_norm_outlier_rule: row_norm > mean(row_norm) + 3 * sd(row_norm)
+  low_accuracy_subject_task_rule: accuracy_rate < 0.50
+  high_missing_rt_subject_task_rule: missing_rt_rate > 0.25
+
+latent_factor_models:
+  source_script: scripts/07_fit_factor_models.py
+  primary_model: FactorAnalysis / probabilistic PCA
+  main_run_name: main_exclude_roi_outliers
+  model_types:
+    - factor_analysis
+    - pca
+  n_factors_grid:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 8
+    - 10
+  selected_primary_solution:
+    model_type: factor_analysis
+    n_factors: 3
+  cross_validation:
+    split_type: leave_run_out
+    held_out_unit: subject/task/run acquisition
+    standardization: fold_zscore
+    scaler_fit: training fold only
+    metrics:
+      - reconstruction_mse
+      - reconstruction_r2
+      - log_likelihood
+  filters_main_run:
+    exclude_roi_outliers: true
+    correct_only: false
+    exclude_low_accuracy_subject_task: false
+    exclude_high_missing_rt_subject_task: false
+  sklearn_factor_analysis:
+    n_components: n_factors_grid
+    svd_method: randomized
+    max_iter: 1000
+    tol: 0.01
+  sklearn_pca:
+    n_components: n_factors_grid
+    svd_solver: full
+  main_run_counts:
+    n_rows_before_filtering: 1206
+    n_rows_after_filtering: 1187
+    n_rois: 100
+  manifest: results/tables/factor_model_run_manifest_main_exclude_roi_outliers.csv
+
+factor_validation:
+  source_script: scripts/08_validate_factors.py
+  run_name: main_exclude_roi_outliers
+  model_type: factor_analysis
+  candidate_k:
+    - 3
+    - 4
+  n_split_half_random_balanced: 50
+  deterministic_split_halves:
+    - odd_even_sorted
+    - first_run_vs_second_run
+  split_half_unit: subject/task/run acquisition
+  n_bootstrap: 500
+  bootstrap_unit: subject
+  n_permutations: 1000
+  permutation_effect_blocks:
+    task:
+      label: task
+      shuffled_within:
+        - subject
+    load:
+      label: load
+      shuffled_within:
+        - subject
+        - task
+    validity:
+      label: validity
+      shuffled_within:
+        - subject
+        - task
+    polarity:
+      label: polarity
+      shuffled_within:
+        - subject
+        - task
+  permutation_statistic: absolute Cohen d
+  empirical_p_rule: (count(null >= observed) + 1) / (n_permutations + 1)
+  outputs:
+    stability_summary: results/tables/factor_stability_summary_main_exclude_roi_outliers_perm1000.csv
+    split_half: results/tables/split_half_factor_stability_main_exclude_roi_outliers_perm1000.csv
+    bootstrap: results/tables/bootstrap_factor_stability_main_exclude_roi_outliers_perm1000.csv
+    permutation: results/tables/permutation_tests_main_exclude_roi_outliers_perm1000.csv
+    task_summary: results/tables/task_general_specific_summary_main_exclude_roi_outliers_perm1000.csv
+
+cross_task_projection:
+  source_script: scripts/08b_cross_task_projection.py
+  run_name: cross_task_projection_fa_k3
+  output_suffix: _perm1000
+  model_type: factor_analysis
+  n_factors: 3
+  exclude_roi_outliers: true
+  standardization: fold_zscore
+  scaler_fit: train task only
+  train_test_directions:
+    - train: Syllogisms
+      test: Transitive
+    - train: Transitive
+      test: Syllogisms
+  n_permutations: 1000
+  association_permutation:
+    rt: shuffle log(response_time) within subject, factor scores fixed
+    accuracy: shuffle accuracy within subject, factor scores fixed
+  association_statistic: absolute Pearson r
+  empirical_p_rule: (count(null >= observed) + 1) / (n_permutations + 1)
+  outputs:
+    metrics: results/tables/cross_task_projection_metrics_cross_task_projection_fa_k3_perm1000.csv
+    behavior_models: results/tables/cross_task_behavior_models_cross_task_projection_fa_k3_perm1000.csv
+    permutation: results/tables/cross_task_permutation_tests_cross_task_projection_fa_k3_perm1000.csv
+    manifest: results/tables/cross_task_projection_manifest_cross_task_projection_fa_k3_perm1000.csv
+
+behavior_models:
+  source_script: scripts/09_behavior_factor_models.py
+  run_name: main_exclude_roi_outliers
+  factor_scores: data/derivatives/latent_models/factor_scores_main_exclude_roi_outliers.csv
+  model_type: factor_analysis
+  n_factors: 3
+  cluster_se_subject: true
+  rt_outcome: log_rt
+  accuracy_outcome: accuracy
+  baseline_terms:
+    - C(task_cat)
+    - C(load_cat)
+    - C(validity_cat)
+    - C(polarity_cat)
+  factor_augmented_terms:
+    - z_factor_01
+    - z_factor_02
+    - z_factor_03
+    - z_factor_i:C(task_cat)
+  rt_estimator_preferred: MixedLM_random_intercept_subject
+  rt_estimator_used_when_mixedlm_failed: OLS_subject_fixed_effects_clusterSE
+  accuracy_estimator: GLM_binomial_subject_fixed_effects_clusterSE
+  outputs:
+    rt_models: results/tables/behavior_rt_models_main_exclude_roi_outliers.csv
+    accuracy_models: results/tables/behavior_accuracy_models_main_exclude_roi_outliers.csv
+    summary: results/tables/behavior_model_summary_main_exclude_roi_outliers.csv
+    manifest: results/tables/behavior_model_manifest_main_exclude_roi_outliers.csv
+
+tucker_decomposition:
+  source_script: scripts/10_tucker_decomposition.py
+  secondary_model: Tucker decomposition
+  run_name: tucker_secondary_convergent_final
+  tensor_types:
+    - load
+    - validity
+    - polarity
+  exclude_roi_outliers: true
+  min_trials_per_cell: 2
+  rank_grid: small
+  n_random_inits: 20
+  max_iter: 1000
+  tol: 0.000001
+  missing_cell_handling: no imputation; skip tensor fit if missing subject/task/condition cells
+  manifest: results/tables/tucker_manifest_tucker_secondary_convergent_final.csv
+
+random_seeds:
+  base_random_state: 42
+  factor_model_fit: random_state + seed_offset
+  split_half_rng: 42
+  split_half_model_half_a: 42 + 1000 * k + split_number
+  split_half_model_half_b: 42 + 2000 * k + split_number
+  bootstrap_rng: 42 + 10000
+  bootstrap_model: 42 + 30000 + 1000 * k + bootstrap_id
+  primary_permutation_rng: 42 + 20000
+  cross_task_projection_rng: 42
+  tucker_init_seed: 42 + 10000 * init_id + sum(rank)
+
+package_versions_recorded:
+  python: 3.14.4
+  numpy: 2.4.4
+  pandas: 3.0.2
+  scipy: 1.17.1
+  scikit_learn: 1.8.0
+  nilearn: 0.13.1
+  statsmodels: 0.14.6
+  tensorly: 0.9.0
+  matplotlib: 3.10.8
+  seaborn: 0.13.2
+  nibabel: 5.4.2
+
+recorded_manifests:
+  factor_model: results/tables/factor_model_run_manifest_main_exclude_roi_outliers.csv
+  permutation_rerun: results/tables/final_permutation_rerun_manifest.csv
+  cross_task_projection: results/tables/cross_task_projection_manifest_cross_task_projection_fa_k3_perm1000.csv
+  behavior_models: results/tables/behavior_model_manifest_main_exclude_roi_outliers.csv
+  tucker: results/tables/tucker_manifest_tucker_secondary_convergent_final.csv

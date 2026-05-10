@@ -1,0 +1,17 @@
+tensor_type,rank_string,condition,component,component_index,weight
+load,s2_t1_c1_r2,2,condition_component_01,1,0.6664818441874726
+load,s2_t1_c1_r2,3,condition_component_01,1,0.7455212615133556
+load,s2_t2_c1_r2,2,condition_component_01,1,0.6669751061545866
+load,s2_t2_c1_r2,3,condition_component_01,1,0.7450800009194173
+load,s2_t2_c2_r3,2,condition_component_01,1,0.6646713497551365
+load,s2_t2_c2_r3,2,condition_component_02,2,0.7471358623534841
+load,s2_t2_c2_r3,3,condition_component_01,1,0.7471358623534843
+load,s2_t2_c2_r3,3,condition_component_02,2,-0.6646713497551366
+load,s3_t2_c2_r3,2,condition_component_01,1,0.6555883471152658
+load,s3_t2_c2_r3,2,condition_component_02,2,0.7551184801914688
+load,s3_t2_c2_r3,3,condition_component_01,1,0.7551184801914688
+load,s3_t2_c2_r3,3,condition_component_02,2,-0.6555883471152657
+load,s4_t2_c2_r4,2,condition_component_01,1,0.6709699450285483
+load,s4_t2_c2_r4,2,condition_component_02,2,0.7414845466146862
+load,s4_t2_c2_r4,3,condition_component_01,1,0.7414845466146863
+load,s4_t2_c2_r4,3,condition_component_02,2,-0.670969945028548

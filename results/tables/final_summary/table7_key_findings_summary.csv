@@ -1,0 +1,8 @@
+result_area,key_result,source_table,interpretation_level
+Data/QC,"17 subjects, 1187 trials after ROI outlier exclusion, 100 ROIs.",table1_data_qc_summary.csv,primary_evidence
+Primary FA model,"FA k=3 mean CV reconstruction R2=0.581, MSE=0.413.",table2_factor_model_and_stability_summary.csv,primary_evidence
+Stability,"FA k=3 split-half congruence=0.95, bootstrap congruence=0.978, flag=stable.",table2_factor_model_and_stability_summary.csv,primary_evidence
+Behavior relevance,"Factor 2 RT correlation=0.183, task permutation p=<.001.",table3_factor_behavior_summary.csv; table4_behavior_model_summary.csv,primary_evidence
+Cross-task projection,Syllogisms->Transitive test R2=0.597; Transitive->Syllogisms test R2=0.569,table5_cross_task_projection_summary.csv,primary_evidence
+Tucker convergent evidence,load FA2 abs r=0.789; validity FA2 abs r=0.762; polarity FA2 abs r=0.853,table6_tucker_convergent_evidence_summary.csv,secondary_evidence
+Main caveats,Tucker decomposition is secondary; behavior tests are descriptive summaries rather than final mixed-effects manuscript models; one known missing run is sub-1026/Syllogisms/run-01.,final_summary_manifest.csv,caveat

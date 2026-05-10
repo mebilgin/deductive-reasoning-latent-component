@@ -1,0 +1,2 @@
+n_trials,n_rois,n_subjects,n_tasks,n_subject_task_run_combinations,n_nan,n_inf,n_all_zero_rows,n_all_zero_rois,n_zero_variance_rois,row_norm_mean,row_norm_sd,row_norm_threshold,n_roi_outlier_trials,prop_roi_outlier_trials,n_missing_rt_trials,prop_missing_rt_trials,n_low_accuracy_subject_task_cells,n_high_missing_rt_subject_task_cells,known_missing_run
+1206,100,17,2,67,0,0,0,0,0,9.003416125317294,4.351838470620955,22.05893153718016,19,0.015754560530679935,79,0.06550580431177445,2,2,sub-1026/Syllogisms/run-01

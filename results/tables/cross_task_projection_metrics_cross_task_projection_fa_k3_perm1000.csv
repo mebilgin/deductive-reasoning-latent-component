@@ -1,0 +1,3 @@
+run_name,model_type,n_factors,train_task,test_task,n_train_trials,n_test_trials,train_reconstruction_mse,test_reconstruction_mse,train_reconstruction_r2,test_reconstruction_r2,test_log_likelihood,notes
+cross_task_projection_fa_k3,factor_analysis,3,Syllogisms,Transitive,586,601,0.41791480709270123,0.4694514249164444,0.5820851929072988,0.5965389870006423,-109.37823104363004,scaler fit on train task only
+cross_task_projection_fa_k3,factor_analysis,3,Transitive,Syllogisms,601,586,0.3956197209829694,0.3933914940883655,0.6043802790170306,0.5689014521215046,-99.43924620108531,scaler fit on train task only

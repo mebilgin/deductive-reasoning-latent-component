@@ -1,0 +1,2 @@
+n_subjects,n_total_trials_before_roi_outlier_exclusion,n_trials_after_roi_outlier_exclusion,n_rois,n_tasks,n_subject_task_run_combinations,known_missing_run,n_roi_outlier_trials,prop_roi_outlier_trials,n_missing_rt_trials,prop_missing_rt_trials,n_low_accuracy_subject_task_cells,n_high_missing_rt_subject_task_cells
+17,1206,1187,100,2,67,sub-1026/Syllogisms/run-01,19,0.016,79,0.066,2,2

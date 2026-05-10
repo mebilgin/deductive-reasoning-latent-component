@@ -1,0 +1,18 @@
+subject,t1w_exists,syllogisms_run_01_bold_exists,syllogisms_run_01_events_exists,syllogisms_run_02_bold_exists,syllogisms_run_02_events_exists,transitive_run_01_bold_exists,transitive_run_01_events_exists,transitive_run_02_bold_exists,transitive_run_02_events_exists,fmriprep_checked,fmriprep_t1w_preproc_exists,fmriprep_syllogisms_run_01_bold_preproc_exists,fmriprep_syllogisms_run_02_bold_preproc_exists,fmriprep_transitive_run_01_bold_preproc_exists,fmriprep_transitive_run_02_bold_preproc_exists,all_raw_bids_files_exist,all_events_files_exist,all_fmriprep_preproc_files_exist,missing_raw_bids,missing_events,missing_fmriprep
+sub-1001,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,,,
+sub-1004,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,,,
+sub-1008,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,,,
+sub-1010,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,,,
+sub-1014,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,,,
+sub-1016,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,,,
+sub-1017,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,,,
+sub-1019,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,,,
+sub-1021,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,,,
+sub-1022,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,,,
+sub-1026,True,False,False,True,True,True,True,True,True,True,True,False,True,True,True,False,False,False,Syllogisms run-01 BOLD,Syllogisms run-01 events.tsv,Syllogisms run-01 preprocessed BOLD
+sub-1027,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,,,
+sub-1030,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,,,
+sub-1031,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,,,
+sub-1032,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,,,
+sub-1034,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,,,
+sub-1035,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,,,

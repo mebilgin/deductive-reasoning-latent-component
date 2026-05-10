@@ -1,0 +1,17 @@
+tensor_type,rank_string,condition,component,component_index,weight
+validity,s2_t1_c1_r2,true,condition_component_01,1,0.7058491142645773
+validity,s2_t1_c1_r2,false,condition_component_01,1,0.7083622151780201
+validity,s2_t2_c1_r2,true,condition_component_01,1,0.6945794358919775
+validity,s2_t2_c1_r2,false,condition_component_01,1,0.7194160181953014
+validity,s2_t2_c2_r3,true,condition_component_01,1,0.6755540071981289
+validity,s2_t2_c2_r3,true,condition_component_02,2,0.7373105067463439
+validity,s2_t2_c2_r3,false,condition_component_01,1,0.737310506746344
+validity,s2_t2_c2_r3,false,condition_component_02,2,-0.675554007198129
+validity,s3_t2_c2_r3,true,condition_component_01,1,0.6538383753899499
+validity,s3_t2_c2_r3,true,condition_component_02,2,0.7566342437845588
+validity,s3_t2_c2_r3,false,condition_component_01,1,0.7566342437845588
+validity,s3_t2_c2_r3,false,condition_component_02,2,-0.6538383753899499
+validity,s4_t2_c2_r4,true,condition_component_01,1,0.6575078288267379
+validity,s4_t2_c2_r4,true,condition_component_02,2,0.7534477122080532
+validity,s4_t2_c2_r4,false,condition_component_01,1,0.7534477122080532
+validity,s4_t2_c2_r4,false,condition_component_02,2,-0.657507828826738

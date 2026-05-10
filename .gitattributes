@@ -1,0 +1,2 @@
+results/trialwise_betas_lss/**/*.nii filter=lfs diff=lfs merge=lfs -text
+results/trialwise_betas_lss/**/*.nii.gz filter=lfs diff=lfs merge=lfs -text
