@@ -10,12 +10,6 @@ This project analyzes the OpenNeuro ds003076 dataset ("Brain Correlates of Deduc
 4. **Latent Modeling**: Fit Factor Analysis / probabilistic PCA as the primary models to extract latent neural components. Tucker decomposition is used as secondary convergent evidence, with optional Hidden Markov Modeling (HMM) for exploratory analysis.
 5. **Behavioral Alignment**: Relate extracted latent neural factors to behavioral metrics.
 
-## Expected Data Layout
-The analysis uses the local p-noroimaging data checkout:
-- `C:/Users/memre/OneDrive/Desktop/p-noroimaging/ds003076`: Raw BIDS dataset from OpenNeuro ds003076.
-- `C:/Users/memre/OneDrive/Desktop/p-noroimaging/derivatives`: fMRIPrep outputs, including preprocessed BOLD, confounds, masks, and conclusion-locked event derivatives.
-- `results/` and `data/derivatives/`: Project-generated tables, figures, cleaned events, GLM maps, trial-wise betas, ROI matrices, and latent models.
-
 ## ROI Matrix QC and Sensitivity Analysis
 ROI-level trial-wise beta vectors are QCed before FA/pPCA with `scripts/06b_qc_roi_matrix.py`. ROI outlier trials are flagged in `metadata_schaefer100_qc.csv`; they are not automatically removed from the main neural analysis.
 
