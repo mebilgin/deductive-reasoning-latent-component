@@ -1,0 +1,16 @@
+# Local data and generated material must remain outside this repository.
+inputs/
+inputs-new/
+replay/
+private/
+.venv/
+__pycache__/
+*.csv
+*.tsv
+*.npy
+*.npz
+*.nii*
+*.gz
+*.zip
+*.log
+.DS_Store

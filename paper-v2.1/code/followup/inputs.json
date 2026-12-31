@@ -1,0 +1,10 @@
+{
+  "data/derivatives/roi_matrices_float32/metadata_schaefer100_qc.csv": "063b5680ffc6bdfe1b2288505c6cf08006b741613fd684fdeeb8ae4ca51878b9",
+  "data/derivatives/roi_matrices_float32/roi_labels_schaefer100.csv": "600afc4033be0846ae5e12c89c60c17d4422496018f6bedc0f0c30276e7f172b",
+  "data/derivatives/roi_matrices_float32/trialwise_roi_betas_schaefer100_raw.csv": "99dfde513d0d68404187ba78ce389dcbbd7610723b1482a3c0ad2faa64b36e05",
+  "data/derivatives/roi_matrices_float32/trialwise_roi_betas_schaefer100_raw.provenance.json": "fdf1883bd50ecd6b3a615c0689727d559502db72261dc1b76dfec483d4780ebe",
+  "results/qc_lss_float32/lss_design_diagnostics.csv": "c27bb0dd554294e22ace24a2a2c8bf13db2f4cb0cd7543fa11421225b6a7328d",
+  "results/tables/fmriprep_qc_summary.csv": "fcb0cb06278055754be9faf124670f05fb914567f07d18dd83154703ab34d01e",
+  "data/derivatives/events_clean/all_events_clean.csv": "feb6fcd9e148b2e7399dfe087f16c1e1f2800e8408fece32e79dcc7662b3d0ae",
+  "data/derivatives/latent_models_float32/factor_scores_main_exclude_roi_outliers.csv": "332f42c23520eaa7402884b0a34e81719d6247dfda4411712be52a176d4b8746"
+}

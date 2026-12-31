@@ -1,0 +1,20 @@
+{
+  "additional.json": "f2fab0ed9082205f9193c5b0a05c9406e80333e86c232ecdcfd45f862d1f5171",
+  "associations.tex": "640bc680b9e00790c58a49d7dab59ab1a1c3413fe1d78ce54b1991acc35757db",
+  "conditions.pdf": "fd419831e33ca61cf4b4e9fbbfbbc2b3ed93a6743cf9bb5377850d2c0bf276ea",
+  "controls.tex": "a4fcf46d0d4b967ec12bd47d961f2d549e97cc3c7480605ddc7d1ae6bb82197a",
+  "critical.tex": "e0649994190cf579bea6e34f3760fd8f6e34a0518e6fc43fa1025c5127c7903a",
+  "decomposition.tex": "4da1283b4e57b31d55c46c3c122091f21680b3034d836724be86420382580f5b",
+  "gains.pdf": "72aa8157e6bd7e00d1ad78e29b2760071302087074231143b91e41e83679ccd0",
+  "main_results.tex": "81f74a0c8e09e58e2f2dc4097071868af290796b3726ec50e52b9a0ef5081345",
+  "paired.tex": "e125d04aa5924228f7daab4b38c856a88ae116143f43dcec0dc545edeffaed2d",
+  "profiles.pdf": "f7d4ad07c0e8f5c85514bc2e93a16a7c98a90e24464bf5dcfabda0b9304185ed",
+  "readouts.tex": "93387e38ee934aa7a1e29594072f025269480eaf5030a1824c3f31d79e3efb2f",
+  "regional.tex": "398201af651ac36a6d408a80a20394cc5734fb4b912e49c072ee78e0be12a1a5",
+  "scalars.tex": "90427a775da5ca7742f1e893d20942f23b4283e8b9fbdb0787a2d31e9828665a",
+  "scores.tex": "ef8e8b4efe36f71c9b2cd930d55d069ec72b31b820daeb6c8a069b22fbf7ab4b",
+  "secondary.json": "8aeeb35ec1f27138ba47e798c0bbe29633ec1e6e940341e8b3f4c9c3c64cfee7",
+  "sensitivity.json": "c25cba813bfa77bd7a87d1b18d86234085abda4850469edc525a0e8de5ff6e10",
+  "sensitivity.tex": "02916eea6f894d4c5966caa3bbd157448ccf3a167de4896dd9c9fd8b543ac7a7",
+  "transfer.json": "fc91949f27274057b9c7d74678aca8d46aeeb2c2fd19d26c849b2ad179acd549"
+}

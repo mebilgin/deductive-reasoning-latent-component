@@ -1,0 +1,5 @@
+# İkinci keşifsel kontrol: ağ grubu mu, daha çok özet mi?
+
+İlk ek analizde ağ ortalamaları FA3’ü geçtiği için bu karşılaştırmalar daha sonra eklendi. Yeni kayıt ya da bağımsız doğrulama değil. Aynı kaynak eğitim satırları, test kişisi, yarım parsel maskeleri ve hedef varyans paydası korunur. Birincil ek kontrol hareket + tasarım seçimi; eski V2 ana seçimi yalnız betimseldir.
+
+Her maskede görünür ağların sayısı kadar FA boyutu (6 veya 7), aynı görünür bölgelerde her yarımküre içinde ağ etiketlerinin 100 sabit karıştırması (tohum 8301; aynı sayı, büyüklük ve yarımküre payı; mekânsal bitişiklik korunmaz), gerçek ağ ortalamalarına görünür üç faktörün skoru eklenmiş doğrusal model. Bu sonuncunun ek katkısı daha fazla parametreden de gelebilir. Eşit boyut, eşit model ailesi veya eşit etkin parametre sayısı demek değildir. Hareket + tasarımda ağ eksi eşit boyutlu FA ve genişletilmiş model eksi ağ, iki yönde birlikte dört Holm testi. Karıştırmalar bir sıralama kontrolüdür, anatomik anlamlılık testi değildir. Duyarlılık için gerçek V2 ana seçiminin nokta tahminleri de hesaplanır.
